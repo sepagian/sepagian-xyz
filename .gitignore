@@ -1,32 +1,24 @@
-node_modules
-.opencode
-.vscode
-studio/node_modules
-studio/dist
-studio/.sanity
-
-# Output
+# Nuxt dev/build outputs
 .output
-.vercel
-.netlify
-.wrangler
-/.svelte-kit
-/build
+.data
+.nuxt
+.nitro
+.cache
+dist
 
-# OS
+# Node dependencies
+node_modules
+
+# Logs
+logs
+*.log
+
+# Misc
 .DS_Store
-Thumbs.db
+.fleet
+.idea
 
-# Env
+# Local env files
 .env
 .env.*
 !.env.example
-!.env.test
-worker-configuration.d.ts
-
-# Vite
-vite.config.js.timestamp-*
-vite.config.ts.timestamp-*
-# Paraglide
-src/lib/paraglide
-project.inlang/cache/
