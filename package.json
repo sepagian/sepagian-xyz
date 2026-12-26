@@ -13,7 +13,10 @@
     "fix": "ultracite fix"
   },
   "dependencies": {
+    "@hareui/vue": "^0.8.0",
+    "@tailwindcss/vite": "^4.3.5",
     "nuxt": "^4.7.1",
+    "tailwindcss": "^4.3.5",
     "vue": "^3.5.46",
     "vue-router": "^5.5.3"
   },
