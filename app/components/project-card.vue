@@ -23,7 +23,10 @@ const { title, image, to } = defineProps<{
         </div>
       </template>
       <template #title>
-        <span class="text-foreground text-sm font-normal">{{ title }}</span>
+        <span
+          class="text-muted group-hover:text-foreground text-sm font-normal transition-colors duration-300 ease-out motion-reduce:transition-none"
+          >{{ title }}</span
+        >
       </template>
     </HCard>
   </NuxtLink>
