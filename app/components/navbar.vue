@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { Icon } from "@iconify/vue";
+
+const route = useRoute();
+const isContactActive = computed(() => route.path === "/contact");
 </script>
 <template>
-  <HActionBar default-open :ui="{ toolbar: 'p-1 px-1 max-sm:p-1 max-sm:px-1' }">
+  <HActionBar default-open>
     <template #prefix="{ labelClass }">
       <HButton size="sm" variant="ghost" to="/">
         <Icon icon="gravity-ui:house" />
@@ -26,7 +29,11 @@ import { Icon } from "@iconify/vue";
       />
     </template>
     <template #suffix="{ labelClass }">
-      <HButton size="sm" variant="secondary" to="/contact">
+      <HButton
+        size="sm"
+        :variant="isContactActive ? 'primary' : 'secondary'"
+        to="/contact"
+      >
         <Icon icon="gravity-ui:paper-plane" />
         <span :class="labelClass">Contact me</span>
       </HButton>
