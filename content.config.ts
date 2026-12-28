@@ -5,6 +5,10 @@ export default defineContentConfig({
     content: defineCollection({
       type: "page",
       source: "**/*.md",
+      schema: z.object({
+        title: z.string(),
+        description: z.string().optional(),
+      }),
     }),
     projects: defineCollection({
       type: "data",
@@ -15,6 +19,15 @@ export default defineContentConfig({
         href: z.string().optional(),
         description: z.string().optional(),
         sort: z.number().optional(),
+      }),
+    }),
+    writing: defineCollection({
+      type: "data",
+      source: "writing/*.yml",
+      schema: z.object({
+        title: z.string(),
+        description: z.string().optional(),
+        date: z.string().optional(),
       }),
     }),
   },
