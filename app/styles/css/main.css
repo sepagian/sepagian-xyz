@@ -1,2 +1,10 @@
 @import "tailwindcss";
 @import "@hareui/vue";
+
+@theme {
+  --default-font-family: "Inter", sans-serif;
+}
+
+html {
+  font-family: "Inter", sans-serif;
+}
