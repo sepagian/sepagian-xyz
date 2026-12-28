@@ -1,5 +1,7 @@
 <template>
-  <div>
+  <HApp>
     <NuxtRouteAnnouncer />
-  </div>
+    <NuxtLayout />
+    <Navbar />
+  </HApp>
 </template>
