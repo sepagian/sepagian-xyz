@@ -2,6 +2,7 @@ import { hareui } from "@hareui/vue/vite";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineNuxtConfig({
+  modules: ["@nuxt/devtools"],
   compatibilityDate: "2025-07-15",
 
   css: ["~/styles/css/main.css"],
