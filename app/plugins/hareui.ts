@@ -11,7 +11,12 @@ export default defineNuxtPlugin((nuxtApp) => {
         },
         container: {
           slots: {
-            base: "grid max-w-xl gap-4 pt-6 pb-24",
+            base: "grid max-w-2xl gap-4 pt-6 pb-24",
+          },
+        },
+        itemCard: {
+          slots: {
+            description: "truncate",
           },
         },
       },
