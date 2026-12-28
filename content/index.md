@@ -1,0 +1,1 @@
+I build things for the web, usually to solve problems I encounter, explore an idea, or simply satisfy my curiosity. My work drifts between software engineering, interface design, and the little details that make digital experiences feel more natural.
