@@ -1,3 +1,5 @@
 <template>
-  <HCard variant="transparent" title="Contact" />
+  <PageShell>
+    <PageHeaderCard title="Contact" />
+  </PageShell>
 </template>
