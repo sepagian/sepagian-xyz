@@ -10,8 +10,6 @@ useProjectGridReveal(() => grid.value?.$el);
 <template>
   <HItemCardGroup
     v-if="projects?.length"
-    title="Selected Projects"
-    description="A few selected projects I've worked on over time"
     ref="projects-grid"
     layout="grid"
     :columns="2"
@@ -19,6 +17,12 @@ useProjectGridReveal(() => grid.value?.$el);
     aria-label="Projects"
     class="w-fit justify-center gap-x-2 gap-y-6 sm:grid-cols-3"
   >
+    <template #header>
+      <HTypography type="h5" as="h2">Selected Projects</HTypography>
+      <p class="h-item-card-group__description">
+        A few selected projects I've worked on over time
+      </p>
+    </template>
     <NuxtLink
       v-for="project in projects"
       :key="project.id"
