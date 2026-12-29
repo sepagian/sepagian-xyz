@@ -17,10 +17,7 @@ if (!project.value) {
 
 const { description } = project.value;
 
-useSeoMeta({
-  title: project.value.title,
-  description,
-});
+useSeoMeta(project.value?.seo || {});
 </script>
 
 <template>

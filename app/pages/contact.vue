@@ -3,10 +3,7 @@ const { data: contact } = await useAsyncData("contact", () =>
   queryCollection("content").path("/contact").first()
 );
 
-useSeoMeta({
-  title: "Contact",
-  description: contact.value?.description,
-});
+useSeoMeta(contact.value?.seo || {});
 </script>
 <template>
   <PageShell>

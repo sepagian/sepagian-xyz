@@ -17,10 +17,7 @@ if (!post.value) {
 
 const { description } = post.value;
 
-useSeoMeta({
-  title: post.value.title,
-  description,
-});
+useSeoMeta(post.value?.seo || {});
 </script>
 
 <template>

@@ -1,4 +1,11 @@
-import { defineCollection, defineContentConfig, z } from "@nuxt/content";
+import { defineCollection, defineContentConfig } from "@nuxt/content";
+import {
+  defineOgImageSchema,
+  defineRobotsSchema,
+  defineSchemaOrgSchema,
+  defineSitemapSchema,
+} from "@nuxtjs/seo/content";
+import { z } from "zod";
 
 export default defineContentConfig({
   collections: {
@@ -12,6 +19,10 @@ export default defineContentConfig({
         href: z.string().optional(),
         sort: z.number().optional(),
         date: z.string().optional(),
+        robots: defineRobotsSchema(),
+        sitemap: defineSitemapSchema(),
+        ogImage: defineOgImageSchema(),
+        schemaOrg: defineSchemaOrgSchema(),
       }),
     }),
   },

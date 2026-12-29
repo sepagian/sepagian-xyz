@@ -5,10 +5,7 @@ const { data: home } = await useAsyncData(() =>
   queryCollection("content").path("/").first()
 );
 
-useSeoMeta({
-  title: home.value?.title,
-  description: home.value?.description,
-});
+useSeoMeta(home.value?.seo || {});
 </script>
 <template>
   <PageShell>
