@@ -1,5 +1,5 @@
 <template>
-  <HTypography type="body">
+  <HTypography type="body" class="text-balance">
     <slot />
   </HTypography>
 </template>

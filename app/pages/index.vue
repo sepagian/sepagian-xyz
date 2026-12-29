@@ -18,7 +18,7 @@ useSeoMeta({
       username="@sepagian"
       avatar
     />
-    <ContentRenderer v-if="home" :value="home" class="text-balance" />
+    <ContentRenderer v-if="home" :value="home" />
 
     <HButton size="lg" variant="primary" to="/contact">
       <Icon icon="gravity-ui:paper-plane" />
