@@ -1,6 +1,9 @@
 <script setup lang="ts">
 const { data: projects } = await useAsyncData(() =>
-  queryCollection("projects").order("sort", "ASC").all()
+  queryCollection("content")
+    .where("path", "LIKE", "/projects/%")
+    .order("sort", "ASC")
+    .all()
 );
 
 const grid = useTemplateRef<{ $el?: HTMLElement }>("projects-grid");

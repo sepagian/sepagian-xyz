@@ -1,5 +1,7 @@
 ---
+title: On Building for the Web
 description: Why I keep coming back to building things for the web, and what it teaches me about software, design, and restraint.
+date: "2026-12-20"
 ---
 
 ## Why the web

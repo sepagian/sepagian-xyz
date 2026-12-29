@@ -4,10 +4,6 @@ import { Icon } from "@iconify/vue";
 const slug = String(useRoute().params.slug);
 
 const { data: post } = await useAsyncData(`writing-${slug}`, () =>
-  queryCollection("writing").where("stem", "=", `writing/${slug}`).first()
-);
-
-const { data: body } = await useAsyncData(`writing-body-${slug}`, () =>
   queryCollection("content").path(`/writing/${slug}`).first()
 );
 
@@ -19,7 +15,7 @@ if (!post.value) {
   });
 }
 
-const description = post.value.description ?? body.value?.description;
+const { description } = post.value;
 
 useSeoMeta({
   title: post.value.title,
@@ -35,7 +31,7 @@ useSeoMeta({
       :description="description"
     />
 
-    <ContentRenderer v-if="body" :value="body" />
+    <ContentRenderer v-if="post" :value="post" />
 
     <HButton size="sm" variant="ghost" to="/writing">
       <Icon icon="gravity-ui:arrow-left" />

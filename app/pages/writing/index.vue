@@ -1,6 +1,9 @@
 <script setup lang="ts">
 const { data: posts } = await useAsyncData("writing", () =>
-  queryCollection("writing").order("date", "DESC").all()
+  queryCollection("content")
+    .where("path", "LIKE", "/writing/%")
+    .order("date", "DESC")
+    .all()
 );
 
 useSeoMeta({

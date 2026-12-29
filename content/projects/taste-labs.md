@@ -1,5 +1,8 @@
 ---
+title: Taste Labs
 description: A placeholder description for Taste Labs.
+image: https://media.officecommun.com/96c8e514-f061-4bf8-812a-4641f0938fed/1793663014314-taste-labs-19-web-still-1067-1200-hq.webp
+sort: 3
 ---
 
 This is dummy case-study content for **Taste Labs**. Replace it with the real project story — research, identity, production.

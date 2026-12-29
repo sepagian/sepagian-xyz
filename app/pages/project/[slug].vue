@@ -4,10 +4,6 @@ import { Icon } from "@iconify/vue";
 const slug = String(useRoute().params.slug);
 
 const { data: project } = await useAsyncData(`project-${slug}`, () =>
-  queryCollection("projects").where("stem", "=", `projects/${slug}`).first()
-);
-
-const { data: body } = await useAsyncData(`project-body-${slug}`, () =>
   queryCollection("content").path(`/projects/${slug}`).first()
 );
 
@@ -19,7 +15,7 @@ if (!project.value) {
   });
 }
 
-const description = project.value.description ?? body.value?.description;
+const { description } = project.value;
 
 useSeoMeta({
   title: project.value.title,
@@ -44,7 +40,7 @@ useSeoMeta({
       class="aspect-video w-full rounded-lg object-cover"
     />
 
-    <ContentRenderer v-if="body" :value="body" />
+    <ContentRenderer v-if="project" :value="project" />
 
     <HButton size="sm" variant="ghost" to="/">
       <Icon icon="gravity-ui:arrow-left" />

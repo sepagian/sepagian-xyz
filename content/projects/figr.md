@@ -1,5 +1,8 @@
 ---
+title: Figr
 description: This is dummy case-study content for Figr. Replace it with the real project story — research, identity, production.
+image: https://media.officecommun.com/fb1e0d0f-bf02-4a6e-bc63-ee23e4b54acf/1790615141512-03-1200-hq.webp
+sort: 1
 ---
 
 ## About

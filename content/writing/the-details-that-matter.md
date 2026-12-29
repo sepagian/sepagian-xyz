@@ -1,5 +1,7 @@
 ---
+title: The Details That Matter
 description: Small interface details — spacing, timing, contrast — are what turn a functional page into one that feels natural.
+date: "2026-11-15"
 ---
 
 ## The small stuff
