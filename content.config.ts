@@ -17,6 +17,17 @@ export default defineContentConfig({
         description: z.string().optional(),
         image: z.string().optional(),
         href: z.string().optional(),
+        email: z.string().optional(),
+        channels: z
+          .array(
+            z.object({
+              label: z.string(),
+              value: z.string().optional(),
+              href: z.string(),
+              icon: z.string().optional(),
+            })
+          )
+          .optional(),
         sort: z.number().optional(),
         date: z.string().optional(),
         robots: defineRobotsSchema(),
