@@ -1,75 +1,62 @@
-# Nuxt Minimal Starter
+# sepagian.xyz
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Personal website of [sepagian](https://sepagian.xyz) — a Full Stack Engineer in Samarinda. Built with Nuxt, Nuxt Content, Tailwind CSS, HareUI, and Nuxt SEO.
 
 ## Setup
 
-Make sure to install dependencies:
+Requires pnpm (managed via `devEngines`). Install dependencies:
 
 ```bash
-# npm
-npm install
-
-# pnpm
 pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
 ```
 
-## Development Server
+## Development
 
-Start the development server on `http://localhost:3000`:
+Start the dev server on `http://localhost:3000`:
 
 ```bash
-# npm
-npm run dev
-
-# pnpm
 pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+## Scripts
 
-Build the application for production:
+| Command         | Description                          |
+| --------------- | ------------------------------------ |
+| `pnpm dev`      | Start the dev server                 |
+| `pnpm build`    | Build for production                 |
+| `pnpm generate` | Generate a static site               |
+| `pnpm preview`  | Preview the production build         |
+| `pnpm check`    | Run Ultracite lint and format checks |
+| `pnpm fix`      | Auto-fix lint and format issues      |
+| `pnpm prepare`  | Run `nuxt prepare` (postinstall)     |
 
-```bash
-# npm
-npm run build
+## Content
 
-# pnpm
-pnpm build
+Pages and writing are Markdown files in `content/`, typed by `content.config.ts` (Nuxt Content collections):
 
-# yarn
-yarn build
+- `content/index.md` — home page
+- `content/about.md` — about page
+- `content/contact.md` — contact details, email, and social channels
+- `content/writing.md` — writing index header and SEO
+- `content/writing/*.md` — writing posts (title, date, description, SEO)
 
-# bun
-bun run build
+## Project Structure
+
+```text
+app/
+  components/      # page shell, navbar, cards, content prose components
+  composables/     # page transition and project grid reveal
+  layouts/         # default layout
+  pages/           # about, contact, home, project, writing routes
+  plugins/         # hareui setup
+content/           # Markdown content
+content.config.ts  # content schema
+nuxt.config.ts     # Nuxt modules, site metadata, Tailwind + HareUI
+vite.config.ts     # Vite+ lint/format config (Ultracite)
 ```
 
-Locally preview production build:
+## Tooling
 
-```bash
-# npm
-npm run preview
+Formatting and linting run through [Vite+](https://viteplus.dev/) and Ultracite (Oxlint + Oxfmt). A pre-commit hook runs `vp check`; run `pnpm fix` before committing if needed.
 
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Check out the [Nuxt deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
