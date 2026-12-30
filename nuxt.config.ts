@@ -19,6 +19,22 @@ export default defineNuxtConfig({
 
   devtools: { enabled: true },
 
+  nitro: {
+    preset: "cloudflare-module",
+    cloudflare: {
+      deployConfig: true,
+      wrangler: {
+        d1_databases: [
+          {
+            binding: "DB",
+            database_name: "sepagian-xyz",
+            database_id: "f7d36ad4-e4cc-4300-a110-5a7dc4eff329",
+          },
+        ],
+      },
+    },
+  },
+
   vite: {
     fmt: {},
     plugins: [
