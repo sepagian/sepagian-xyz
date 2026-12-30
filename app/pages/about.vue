@@ -10,6 +10,6 @@ useSeoMeta(about.value?.seo || {});
   <PageShell>
     <PageHeaderCard title="About" />
 
-    <ContentRenderer v-if="about" :value="about" />
+    <ContentRenderer v-if="about" :value="about" class="contents" />
   </PageShell>
 </template>

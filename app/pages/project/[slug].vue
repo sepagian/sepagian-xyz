@@ -37,7 +37,7 @@ useSeoMeta(project.value?.seo || {});
       class="aspect-video w-full rounded-lg object-cover"
     />
 
-    <ContentRenderer v-if="project" :value="project" />
+    <ContentRenderer v-if="project" :value="project" class="contents" />
 
     <HButton size="sm" variant="ghost" to="/">
       <Icon icon="gravity-ui:arrow-left" />

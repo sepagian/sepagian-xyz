@@ -28,7 +28,7 @@ useSeoMeta(post.value?.seo || {});
       :description="description"
     />
 
-    <ContentRenderer v-if="post" :value="post" />
+    <ContentRenderer v-if="post" :value="post" class="contents" />
 
     <HButton size="sm" variant="ghost" to="/writing">
       <Icon icon="gravity-ui:arrow-left" />
