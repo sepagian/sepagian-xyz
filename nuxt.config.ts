@@ -8,8 +8,7 @@ export default defineNuxtConfig({
   site: {
     url: "https://sepagian.xyz",
     name: "sepagian",
-    description:
-      "An occasional builder with an interest in software, design, and everyday life. His work is driven by curiosity, a love for exploring ideas, and a belief that the little details can make a difference.",
+    description: "Full Stack Engineer in Samarinda",
   },
 
   ogImage: {
