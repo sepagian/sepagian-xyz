@@ -1,24 +1,23 @@
 <script setup lang="ts">
-const { data: posts } = await useAsyncData("writing", () =>
+const { data: writing } = await useAsyncData("writing", () =>
+  queryCollection("content").path("/writing").first()
+);
+
+const { data: posts } = await useAsyncData("writing-posts", () =>
   queryCollection("content")
     .where("path", "LIKE", "/writing/%")
     .order("date", "DESC")
     .all()
 );
 
-useSeoMeta({
-  title: "Writing",
-  description:
-    "A collection of thoughts, observations, and ideas I've found worth putting into words.",
-});
+useSeoMeta(writing.value?.seo || {});
 </script>
 
 <template>
   <PageShell>
-    <PageHeaderCard
-      title="Writing"
-      description="A collection of thoughts, observations, and ideas I've found worth putting into words."
-    />
+    <PageHeaderCard :title="writing?.title ?? 'Writing'" />
+
+    <ContentRenderer v-if="writing" :value="writing" class="contents" />
 
     <HItemCardGroup
       v-if="posts?.length"
