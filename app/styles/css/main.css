@@ -8,3 +8,8 @@
 html {
   font-family: "Inter", sans-serif;
 }
+
+html.is-booting #__nuxt {
+  opacity: 0;
+  pointer-events: none;
+}
