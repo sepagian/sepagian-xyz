@@ -2,8 +2,8 @@ import { gsap } from "gsap";
 import { onMounted, ref } from "vue";
 import type { Ref } from "vue";
 
-const MAX_WAIT_MS = 4000;
-const REVEAL_DURATION = 0.6;
+const MAX_WAIT_MS = 2000;
+const REVEAL_DURATION = 0.5;
 
 type RevealListener = () => void;
 

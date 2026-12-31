@@ -14,8 +14,8 @@ export const onEnter = async (el: Element): Promise<void> => {
     {
       opacity: 1,
       y: 0,
-      delay: 0.5,
-      duration: 0.6,
+      delay: 0.08,
+      duration: 0.4,
       ease: "power2.out",
       clearProps: "opacity,transform",
     }
@@ -29,7 +29,7 @@ export const onLeave = async (el: Element): Promise<void> => {
 
   await gsap.to(el, {
     opacity: 0,
-    duration: 0.25,
+    duration: 0.2,
     ease: "power1.in",
   });
 };
