@@ -36,3 +36,7 @@ html.is-booting #app {
 .site-prose a {
   @apply text-foreground decoration-border font-normal no-underline underline-offset-4 transition-colors duration-300 hover:decoration-current;
 }
+
+.site-prose .grid > img {
+  margin-block: 0;
+}

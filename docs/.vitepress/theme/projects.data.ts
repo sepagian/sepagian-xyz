@@ -7,9 +7,10 @@ export interface Project {
   sort?: number;
 }
 
-export default createContentLoader("projects/*.md", {
+export default createContentLoader("project/*.md", {
   transform(data): Project[] {
     return data
+      .filter(({ frontmatter }) => frontmatter.published === true)
       .map(({ url, frontmatter }) => ({
         url,
         title: String(frontmatter.title ?? ""),
