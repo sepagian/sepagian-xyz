@@ -4,6 +4,10 @@ import { useRoute } from "vitepress";
 import { computed } from "vue";
 
 const route = useRoute();
+const isWritingActive = computed(
+  () => route.path === "/writing" || route.path.startsWith("/writing/")
+);
+const isAboutActive = computed(() => route.path === "/about");
 const isContactActive = computed(() => route.path === "/contact");
 </script>
 <template>
@@ -20,6 +24,7 @@ const isContactActive = computed(() => route.path === "/contact");
         variant="ghost"
         label="Writing"
         to="/writing"
+        :active="isWritingActive"
         class="text-muted data-[active=true]:text-foreground"
       />
       <HButton
@@ -27,6 +32,7 @@ const isContactActive = computed(() => route.path === "/contact");
         variant="ghost"
         label="About"
         to="/about"
+        :active="isAboutActive"
         class="text-muted data-[active=true]:text-foreground"
       />
     </template>
