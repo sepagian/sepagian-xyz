@@ -1,7 +1,8 @@
 import { hareui } from "@hareui/vue/vite";
 import tailwindcss from "@tailwindcss/vite";
-import { imagetools } from "vite-imagetools";
 import { defineConfig } from "vitepress";
+
+import { galleryImagesDev } from "./plugins/gallery-images";
 
 export default defineConfig({
   title: "sepagian",
@@ -14,6 +15,6 @@ export default defineConfig({
     ["script", {}, "document.documentElement.classList.add('is-booting');"],
   ],
   vite: {
-    plugins: [tailwindcss(), hareui({ prefix: "H" }), imagetools()],
+    plugins: [tailwindcss(), hareui({ prefix: "H" }), galleryImagesDev()],
   },
 });

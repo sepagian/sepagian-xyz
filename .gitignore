@@ -14,6 +14,9 @@ dist-ssr
 **/.vitepress/dist
 *.local
 
+# Generated gallery image variants (pnpm run images)
+docs/project/*/images/gen/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

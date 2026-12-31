@@ -14,6 +14,7 @@
   "include": [
     "docs/.vitepress/**/*.ts",
     "docs/.vitepress/**/*.vue",
+    "scripts/**/*.ts",
     "env.d.ts",
     "vite.config.ts"
   ]
