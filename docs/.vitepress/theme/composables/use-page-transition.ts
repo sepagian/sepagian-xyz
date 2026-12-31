@@ -1,17 +1,14 @@
 import { gsap } from "gsap";
 
-type Done = () => void;
-
 const prefersReducedMotion = (): boolean =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export const onEnter = (el: Element, done: Done): void => {
+export const onEnter = async (el: Element): Promise<void> => {
   if (prefersReducedMotion()) {
-    done();
     return;
   }
 
-  gsap.fromTo(
+  await gsap.fromTo(
     el,
     { opacity: 0, y: 8 },
     {
@@ -21,21 +18,18 @@ export const onEnter = (el: Element, done: Done): void => {
       duration: 0.6,
       ease: "power2.out",
       clearProps: "opacity,transform",
-      onComplete: done,
     }
   );
 };
 
-export const onLeave = (el: Element, done: Done): void => {
+export const onLeave = async (el: Element): Promise<void> => {
   if (prefersReducedMotion()) {
-    done();
     return;
   }
 
-  gsap.to(el, {
+  await gsap.to(el, {
     opacity: 0,
     duration: 0.25,
     ease: "power1.in",
-    onComplete: done,
   });
 };

@@ -1,10 +1,8 @@
 <script setup lang="ts">
-const { data: projects } = await useAsyncData(() =>
-  queryCollection("content")
-    .where("path", "LIKE", "/projects/%")
-    .order("sort", "ASC")
-    .all()
-);
+import { useTemplateRef } from "vue";
+
+import { useProjectGridReveal } from "../composables/use-project-grid-reveal";
+import { data as projects } from "../projects.data";
 
 const grid = useTemplateRef<{ $el?: HTMLElement }>("projects-grid");
 useProjectGridReveal(() => grid.value?.$el);
@@ -12,7 +10,7 @@ useProjectGridReveal(() => grid.value?.$el);
 
 <template>
   <HItemCardGroup
-    v-if="projects?.length"
+    v-if="projects.length"
     ref="projects-grid"
     layout="grid"
     :columns="2"
@@ -26,10 +24,10 @@ useProjectGridReveal(() => grid.value?.$el);
         A few selected projects I've worked on over time
       </p>
     </template>
-    <NuxtLink
+    <a
       v-for="project in projects"
-      :key="project.id"
-      :to="`/project/${project.stem.split('/').pop()}`"
+      :key="project.url"
+      :href="project.url"
       class="group block"
     >
       <HCard variant="transparent" class="gap-2 rounded-lg p-0">
@@ -38,6 +36,7 @@ useProjectGridReveal(() => grid.value?.$el);
             class="media bg-surface-secondary aspect-square overflow-hidden rounded"
           >
             <img
+              v-if="project.image"
               :src="project.image"
               :alt="project.title"
               loading="lazy"
@@ -53,6 +52,6 @@ useProjectGridReveal(() => grid.value?.$el);
           >
         </template>
       </HCard>
-    </NuxtLink>
+    </a>
   </HItemCardGroup>
 </template>

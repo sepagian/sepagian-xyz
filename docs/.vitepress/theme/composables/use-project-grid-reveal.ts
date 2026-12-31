@@ -1,9 +1,8 @@
 import { gsap } from "gsap";
+import { onBeforeUnmount, onMounted, toValue } from "vue";
+import type { MaybeRefOrGetter } from "vue";
 
-import {
-  isInitialRevealDone,
-  onInitialReveal,
-} from "~/composables/use-initial-reveal";
+import { isInitialRevealDone, onInitialReveal } from "./use-initial-reveal";
 
 export const useProjectGridReveal = (
   target: MaybeRefOrGetter<HTMLElement | null | undefined>

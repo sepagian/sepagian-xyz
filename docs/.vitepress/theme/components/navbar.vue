@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { Icon } from "@iconify/vue";
+import { useRoute } from "vitepress";
+import { computed } from "vue";
 
 const route = useRoute();
 const isContactActive = computed(() => route.path === "/contact");

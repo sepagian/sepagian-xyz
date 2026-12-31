@@ -1,4 +1,6 @@
 import { gsap } from "gsap";
+import { onMounted, ref } from "vue";
+import type { Ref } from "vue";
 
 const MAX_WAIT_MS = 4000;
 const REVEAL_DURATION = 0.6;
@@ -10,6 +12,10 @@ const prefersReducedMotion = (): boolean =>
 
 let revealed = false;
 const revealListeners = new Set<RevealListener>();
+
+const setBooting = (booting: boolean): void => {
+  document.documentElement.classList.toggle("is-booting", booting);
+};
 
 const markRevealed = (): void => {
   if (revealed) {
@@ -67,9 +73,10 @@ export const useInitialReveal = (): Ref<boolean> => {
   const booting = ref(true);
 
   onMounted(async () => {
-    const root = document.querySelector<HTMLElement>("#__nuxt");
+    const root = document.querySelector<HTMLElement>("#app");
     if (!root) {
       booting.value = false;
+      setBooting(false);
       markRevealed();
       return;
     }
@@ -82,6 +89,7 @@ export const useInitialReveal = (): Ref<boolean> => {
       }
       finished = true;
       booting.value = false;
+      setBooting(false);
       markRevealed();
 
       if (prefersReducedMotion()) {
