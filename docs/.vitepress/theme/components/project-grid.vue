@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { useTemplateRef } from "vue";
 
-import { useProjectGridReveal } from "../composables/use-project-grid-reveal";
+import { useStaggerReveal } from "../composables/use-stagger-reveal";
 import { data as projects } from "../projects.data";
 
 const grid = useTemplateRef<{ $el?: HTMLElement }>("projects-grid");
-useProjectGridReveal(() => grid.value?.$el);
+useStaggerReveal(() => grid.value?.$el);
 </script>
 
 <template>
