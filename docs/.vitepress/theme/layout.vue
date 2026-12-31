@@ -133,6 +133,7 @@ onBeforeUnmount(() => {
             :description="headerDescription"
             :username="isHome ? '@sepagian' : undefined"
             :avatar="isHome"
+            :avatar-src="isHome ? '/avatar.webp' : undefined"
           />
 
           <img

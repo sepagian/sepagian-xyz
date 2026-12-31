@@ -4,6 +4,7 @@ defineProps<{
   description?: string;
   username?: string;
   avatar?: boolean;
+  avatarSrc?: string;
 }>();
 </script>
 
@@ -13,7 +14,7 @@ defineProps<{
     :class="avatar ? 'flex-row items-center gap-3 p-0' : 'p-0'"
   >
     <template v-if="avatar" #leading>
-      <HAvatar />
+      <HAvatar :src="avatarSrc" :alt="title" />
     </template>
 
     <template #header>
