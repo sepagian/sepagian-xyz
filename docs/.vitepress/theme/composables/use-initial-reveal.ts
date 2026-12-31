@@ -98,13 +98,14 @@ export const useInitialReveal = (): Ref<boolean> => {
 
       gsap.fromTo(
         root,
-        { opacity: 0 },
+        { opacity: 0, y: 8 },
         {
           opacity: 1,
+          y: 0,
           duration: REVEAL_DURATION,
           ease: "power2.out",
           onComplete: () => {
-            gsap.set(root, { clearProps: "opacity" });
+            gsap.set(root, { clearProps: "opacity,transform" });
           },
         }
       );
