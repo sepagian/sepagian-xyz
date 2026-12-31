@@ -1,0 +1,10 @@
+{
+  "name": "sepagian-xyz",
+  "compatibility_date": "2026-12-31",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./docs/.vitepress/dist",
+    "not_found_handling": "404-page",
+  },
+}
